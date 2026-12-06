@@ -1,0 +1,25 @@
+<Window x:Class="EkranBolucu.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EkranBölücü" Width="900" Height="640" MinWidth="640" MinHeight="480"
+        Background="#F9F9F9" FontFamily="Segoe UI Variable, Segoe UI" WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="230"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Ekranlar" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock x:Name="CountText" Foreground="#555" Margin="0,4,0,0"/>
+            <TextBlock Text="Düzenini ayarlamak için bir ekran seçin." Foreground="#555"/>
+        </StackPanel>
+        <Button Grid.Row="0" Panel.ZIndex="10" Margin="0,0,0,0" Content="⚙  Ayarlar" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="14,6" Click="Settings_Click"/>
+        <Border Grid.Row="1" Background="#F3F3F3" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8">
+            <Canvas x:Name="MapCanvas" ClipToBounds="True" SizeChanged="MapCanvas_SizeChanged"/>
+        </Border>
+        <ScrollViewer Grid.Row="2" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="DetailHost"/>
+        </ScrollViewer>
+    </Grid>
+</Window>
